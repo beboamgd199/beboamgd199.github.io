@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#1585;&#1593;&#1575;&#1610;&#1577;</title>
+<style>
+/* ===== site ===== */
+:root { --main:#1d5fd6; --bg:#f5f8ff; --card:#fff; --text:#10213f; --mut:#51627f;
+ --soft:#e6eefd; --line:#c9d8f4; --foot:#10213f; }
+[data-mode="dark"] { --main:#2f6fe4; --bg:#000; --card:#10141d; --text:#fff; --mut:#97a3b8;
+ --soft:#0b1426; --line:#26324a; --foot:#0a0e17; color-scheme:dark; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,sans-serif;
+ line-height:1.6; }
+button { font-family:inherit; cursor:pointer; }
+a { text-decoration:none; }
+.bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between;
+ align-items:center; padding:10px 5%; background:var(--card); box-shadow:0 2px 12px #0002; }
+.logo { display:flex; align-items:center; gap:8px; font-weight:bold; font-size:19px; }
+.logo i { width:34px; height:34px; border-radius:50%; background:var(--main); color:#fff;
+ display:grid; place-items:center; font-style:normal; font-size:24px; }
+.bar .wa { background:#1fae54; color:#fff; padding:7px 20px; border-radius:30px; }
+.hero { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:24px;
+ padding:48px 7% 72px; background:linear-gradient(135deg,var(--soft),var(--bg));
+ border-radius:0 0 50% 50% / 0 0 40px 40px; }
+.hero h1 { margin:0 0 10px; font-size:clamp(28px, 5vw, 46px); line-height:1.35; }
+.hero p { margin:0 0 24px; font-size:18px; color:var(--mut); }
+.cta { display:inline-block; background:var(--main); color:#fff; padding:13px 42px;
+ border-radius:40px; font-size:18px; box-shadow:0 8px 18px #1d5fd644; }
+.art { display:grid; place-items:center; }
+.art svg { grid-area:1/1; width:100%; max-width:320px; }
+.art img { grid-area:1/1; width:100%; max-width:360px; aspect-ratio:4/3; object-fit:cover;
+ border-radius:28px; }
+.block { padding:36px 5%; scroll-margin-top:60px; }
+.block.soft { background:var(--soft); }
+h2 { text-align:center; margin:0 0 22px; font-size:26px; }
+.tabs { display:flex; max-width:460px; margin:0 auto 22px; background:var(--soft);
+ border-radius:40px; padding:5px; }
+.tab { flex:1; border:0; background:transparent; border-radius:40px; padding:12px;
+ font-size:17px; color:var(--text); }
+.tab.on { background:var(--main); color:#fff; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+ gap:16px; max-width:900px; margin:0 auto; }
+.card { display:flex; align-items:center; gap:12px; background:var(--card); border-radius:20px;
+ padding:18px 16px; box-shadow:0 6px 20px #12343b14; }
+.card::before { content:'+'; flex:none; width:44px; height:44px; border-radius:50%;
+ background:var(--soft); color:var(--main); display:grid; place-items:center;
+ font-size:28px; }
+.card > div { flex:1; }
+.card strong { display:block; font-size:17px; }
+.card small { color:var(--main); font-weight:bold; }
+.card button, .plan button, .main-btn { border:0; background:var(--main); color:#fff;
+ border-radius:30px; }
+.card button { padding:8px 18px; white-space:nowrap; }
+.steps, .plans { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+ gap:16px; max-width:900px; margin:0 auto; }
+.step { text-align:center; background:var(--card); border-radius:20px; padding:18px; }
+.step b { display:inline-grid; place-items:center; width:42px; height:42px;
+ border-radius:50%; background:var(--main); color:#fff; font-size:20px; }
+.step h3 { margin:8px 0 0; }
+.step p { margin:0; color:var(--mut); }
+.plan { border-radius:22px; padding:22px; background:var(--soft); }
+.plan h3 { margin:0 0 10px; color:var(--main); }
+.plan ul { padding-right:18px; margin:0 0 16px; }
+.plan button { width:100%; padding:12px; background:var(--main); font-size:16px; }
+#packages, #form, #review { padding:22px 5%; min-height:65vh; }
+.back { border:0; background:none; color:var(--main); font-size:16px; padding:0; }
+form, #review { max-width:560px; margin:0 auto; }
+form { display:flex; flex-direction:column; gap:12px; }
+input, textarea { width:100%; padding:13px; border:1.5px solid var(--line); border-radius:14px;
+ font:inherit;
+ background:var(--card); color:var(--text); }
+#chosen { text-align:center; font-weight:bold; }
+#summary { white-space:pre-line; background:var(--soft); border-radius:18px; padding:18px;
+ line-height:2; margin-bottom:16px; }
+.main-btn { width:100%; padding:14px; font-size:17px; }
+.whatsapp { background:#1fae54; }
+.note { text-align:center; color:var(--mut); }
+footer { background:var(--foot); color:#fff; text-align:center; padding:26px 16px; }
+footer a { color:#8fc0ff; font-weight:bold; }
+@media (max-width:700px) {
+ .hero { grid-template-columns:1fr; text-align:center; padding:30px 6% 60px; }
+ .art svg { max-width:220px; }
+ .card { flex-wrap:wrap; }
+}
+.art circle { fill:var(--soft); }
+.bar .logo { flex:1; }
+#mode { width:58px; height:32px; margin:0 10px; padding:2px; border-radius:20px;
+ border:1px solid var(--line); background:var(--soft); direction:ltr; }
+#mode span { display:block; width:26px; height:26px; line-height:26px; border-radius:50%;
+ background:#fff; transition:transform .4s; }
+#mode[aria-checked="true"] span { transform:translateX(26px); background:#26324a; }
+/* ===== intro ===== */
+ #intro { position:fixed; inset:0; z-index:10; background:#010305; transition:opacity 1s; }
+ #intro { display: none !important;}
+ #intro.hide { opacity:0; pointer-events:none; }
+ canvas { position:absolute; inset:0; width:100%; height:100%; }
+ .scanlines { position:absolute; inset:0; pointer-events:none; opacity:.35;
+ background:repeating-linear-gradient(to bottom,
+ transparent 0, transparent 3px, rgba(0,0,0,.35) 3px, rgba(0,0,0,.35) 4px); }
+ #start, #title { position:absolute; left:50%; transform:translateX(-50%); }
+ #start { bottom:8%; padding:14px 44px; font-size:18px; color:#7ef9ff;
+ background:#0006; border:1px solid #7ef9ff; border-radius:30px; cursor:pointer; }
+ #title { top:8%; margin:0; white-space:nowrap; letter-spacing:8px; font-size:42px;
+ opacity:0; transition:opacity 1.2s; text-shadow:0 0 24px #7ef9ff; }
+ #title.show { opacity:1; }
+ #skip { position:absolute; bottom:2%; right:3%; background:none; border:0;
+ color:#9cc; font-size:15px; }
+#slots { display:grid; gap:10px; margin-bottom:16px; }
+.slot { padding:14px; border:1.5px solid var(--line); border-radius:16px; font-size:16px;
+ background:var(--card); color:var(--text); }
+.slot.on { background:var(--main); color:#fff; }
+#emailForm { margin:14px 0; }
+#confirm:disabled { opacity:.5; }
+.tiles { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; max-width:900px; margin:0 auto; }
+@media (min-width:760px) { .tiles { grid-template-columns:repeat(4, 1fr); } }
+.tile { display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px; text-align:center;
+ background:var(--card); border:1.5px solid var(--line); border-radius:24px; box-shadow:0 8px 22px #1d5fd61f;
+ cursor:pointer; min-width:0; }
+.tile .brandline { align-self:flex-start; display:flex; align-items:center; gap:5px; font-size:12px; font-weight:bold; color:var(--mut); }
+.tile .brandline i { width:18px; height:18px; border-radius:50%; background:var(--main); color:#fff; display:grid;
+ place-items:center; font-style:normal; font-size:14px; }
+.tile .pic { width:100%; aspect-ratio:4/3; border-radius:18px; background:var(--soft); display:grid;
+ place-items:center; font-size:44px; overflow:hidden; }
+.tile .pic img { width:100%; height:100%; object-fit:cover; }
+.tile strong { font-size:16px; line-height:1.4; }
+.tile small { color:var(--main); font-weight:bold; }
+.tile .sub { font-size:12px; color:var(--mut); }
+.tile button { margin-top:auto; border:0; border-radius:30px; background:var(--main); color:#fff; padding:8px 26px; font-size:15px; }
+.langs button { border:1px solid var(--line); background:var(--soft); color:var(--text); padding:7px 16px; font-size:14px; }
+.langs button:first-child { border-radius:30px 0 0 30px; }
+.langs button:last-child { border-radius:0 30px 30px 0; }
+.langs button.on { background:var(--main); color:#fff; }
+[dir="ltr"] .plan ul { padding:0 0 0 18px; }
+#signin { border:0; background:var(--main); color:#fff; padding:8px 20px; border-radius:30px; font-size:15px; }
+#signinPage { padding:22px 5%; min-height:65vh; max-width:560px; margin:0 auto; }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d5fd6">
+<script>
+/* light / dark switch - the choice is saved on this device */
+(function () {
+ const KEY = 'care-mode';
+ const root = document.documentElement;
+ let mode = 'light';
+ try { if (localStorage.getItem(KEY) === 'dark') mode = 'dark'; } catch (e) {}
+ root.dataset.mode = mode; // set early, so the page does not flash
+ document.addEventListener('DOMContentLoaded', () => {
+ const btn = document.createElement('button');
+ btn.id = 'mode';
+ btn.type = 'button';
+ btn.setAttribute('role', 'switch');
+ btn.setAttribute('aria-label',
+ '\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a');
+ const paint = () => {
+ const dark = root.dataset.mode === 'dark';
+ btn.innerHTML = '<span>' + (dark ? '\u{1F319}' : '\u2600\ufe0f') + '</span>';
+ btn.setAttribute('aria-checked', dark);
+ const meta = document.querySelector('meta[name=theme-color]');
+ if (meta) meta.content = dark ? '#000000' : '#1d5fd6';
+ };
+ btn.onclick = () => {
+ root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+ try { localStorage.setItem(KEY, root.dataset.mode); } catch (e) {}
+ paint();
+ };
+ paint();
+ const bar = document.querySelector('.bar');
+ bar.insertBefore(btn, bar.querySelector('#signin'));
+ });
+})();
+</script>
+</head>
+<body>
+<!-- intro -->
+<div id="intro">
+ <canvas id="c"></canvas>
+ <div class="scanlines"></div>
+ <h1 id="title">WELCOME</h1>
+ <button id="start">START</button>
+ <button id="skip">&#1578;&#1582;&#1591;&#1610;</button>
+</div>
+<header class="bar">
+ <div class="logo"><i>+</i><span id="siteName"></span></div>
+ <button type="button" id="signin">Sign in</button>
+</header>
+<main>
+ <!-- home page -->
+ <section id="home" class="page">
+ <div class="hero">
+ <div>
+ <h1>&#1585;&#1593;&#1575;&#1610;&#1577; &#1591;&#1576;&#1610;&#1577; &#1604;&#1581;&#1583; &#1576;&#1575;&#1576; &#1576;&#1610;&#1578;&#1603;</h1>
+ <p>&#1593;&#1604;&#1575;&#1580; &#1591;&#1576;&#1610;&#1593;&#1610;&#1548; &#1581;&#1580;&#1575;&#1605;&#1577;&#1548; &#1605;&#1587;&#1575;&#1580; &#1608;&#1582;&#1583;&#1605;&#1575;&#1578; &#1578;&#1605;&#1585;&#1610;&#1590; &#1605;&#1606;&#1586;&#1604;&#1610;</p>
+ <a class="cta" href="#services">&#1575;&#1581;&#1580;&#1586; &#1575;&#1604;&#1570;&#1606;</a>
+ </div>
+ <div class="art"><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="95" r="80" fill="#dbe7fd"/><path d="M45 90 100 42l55 48v62H45z" fill="#fff" stroke="#2f74e8" stroke-width="6" stroke-linejoin="round"/><path d="M100 137c-44-26-24-58 0-36 24-22 44 10 0 36z" fill="#2f74e8"/></svg><img
+src="hero.jpg" alt="" onerror="this.remove()"></div>
+ </div>
+ <div class="block" id="services">
+ <h2>&#1582;&#1583;&#1605;&#1575;&#1578;&#1606;&#1575;</h2>
+ <div class="tabs">
+ <button class="tab on" data-tab="physio">&#1593;&#1604;&#1575;&#1580; &#1591;&#1576;&#1610;&#1593;&#1610;</button>
+ <button class="tab" data-tab="nursing">&#1575;&#1604;&#1578;&#1605;&#1585;&#1610;&#1590;</button>
+ </div>
+ <div id="list" class="cards"></div>
+ </div>
+ <div class="block soft">
+ <h2>&#1578;&#1581;&#1580;&#1586; &#1573;&#1586;&#1575;&#1610;&#1567;</h2>
+ <div class="steps">
+ <div class="step"><b>1</b><h3>&#1575;&#1582;&#1578;&#1575;&#1585; &#1575;&#1604;&#1582;&#1583;&#1605;&#1577;</h3><p>&#1605;&#1606; &#1575;&#1604;&#1602;&#1587;&#1605; &#1575;&#1604;&#1604;&#1610; &#1605;&#1581;&#1578;&#1575;&#1580;&#1607;</p></div>
+ <div class="step"><b>2</b><h3>&#1575;&#1603;&#1578;&#1576; &#1576;&#1610;&#1575;&#1606;&#1575;&#1578;&#1603;</h3><p>&#1575;&#1604;&#1575;&#1587;&#1605; &#1608;&#1575;&#1604;&#1605;&#1608;&#1576;&#1575;&#1610;&#1604; &#1608;&#1575;&#1604;&#1593;&#1606;&#1608;&#1575;&#1606;</p></div>
+ <div class="step"><b>3</b><h3>&#1571;&#1603;&#1583; &#1593;&#1604;&#1609; &#1608;&#1575;&#1578;&#1587;&#1575;&#1576;</h3><p>&#1575;&#1604;&#1585;&#1587;&#1575;&#1604;&#1577; &#1576;&#1578;&#1578;&#1603;&#1578;&#1576; &#1604;&#1608;&#1581;&#1583;&#1607;&#1575;</p></div>
+ </div>
+ </div>
+ <div class="block">
+ <h2>&#1576;&#1575;&#1603;&#1610;&#1583;&#1580;&#1575;&#1578; &#1575;&#1604;&#1581;&#1580;&#1575;&#1605;&#1577;</h2>
+ <div class="plans"><div class="plan wet"><h3>&#1581;&#1580;&#1575;&#1605;&#1577; &#1585;&#1591;&#1576;&#1577;</h3><ul><li>&#1605;&#1587;&#1575;&#1580; &#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585;</li><li>&#1605;&#1587;&#1575;&#1580;
+&#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585; &#1608;&#1583;&#1585;&#1575;&#1593;</li><li>&#1605;&#1587;&#1575;&#1580; &#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585;
+&#1608;&#1585;&#1580;&#1604;</li></ul><button onclick="openPackages(SERVICES.physio[1])">&#1575;&#1582;&#1578;&#1575;&#1585; &#1575;&#1604;&#1576;&#1575;&#1603;&#1610;&#1583;&#1580;</button></div><div class="plan dry"><h3>&#1581;&#1580;&#1575;&#1605;&#1577; &#1580;&#1575;&#1601;&#1577;</h3><ul>
+<li>&#1605;&#1587;&#1575;&#1580; &#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585;</li><li>&#1605;&#1587;&#1575;&#1580; &#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585;
+&#1608;&#1583;&#1585;&#1575;&#1593;</li><li>&#1605;&#1587;&#1575;&#1580; &#1601;&#1608;&#1604; &#1576;&#1608;&#1583;&#1610; + &#1581;&#1580;&#1575;&#1605;&#1577; &#1592;&#1607;&#1585; &#1608;&#1585;&#1580;&#1604;</li></ul><button onclick="openPackages(SERVICES.physio[2])">&#1575;&#1582;&#1578;&#1575;&#1585;
+&#1575;&#1604;&#1576;&#1575;&#1603;&#1610;&#1583;&#1580;</button></div></div>
+ </div>
+ </section>
+ <!-- page 2: cupping packages -->
+ <section id="packages" class="page" hidden>
+ <button class="back" data-go="home">&#8594; &#1585;&#1580;&#1608;&#1593;</button>
+ <h2 id="packTitle"></h2>
+ <div id="packList" class="cards"></div>
+ </section>
+ <!-- page 3: client data -->
+ <section id="form" class="page" hidden>
+ <button class="back" data-go="home">&#8594; &#1585;&#1580;&#1608;&#1593;</button>
+ <h2>&#1576;&#1610;&#1575;&#1606;&#1575;&#1578; &#1575;&#1604;&#1581;&#1580;&#1586;</h2>
+ <p id="chosen"></p>
+ <form id="booking">
+ <input name="client" maxlength="100" placeholder="&#1575;&#1604;&#1575;&#1587;&#1605;" required>
+ <input name="phone" type="tel" placeholder="&#1585;&#1602;&#1605; &#1575;&#1604;&#1605;&#1608;&#1576;&#1575;&#1610;&#1604;" required
+ pattern="01[0-9]{9}" title="11 &#1585;&#1602;&#1605; &#1610;&#1576;&#1583;&#1571; &#1576;&#1600; 01">
+ <input name="age" type="text" inputmode="numeric" maxlength="3" pattern="[1-9][0-9]?|1[01][0-9]|120" placeholder="&#1575;&#1604;&#1587;&#1606;" required>
+ <input name="address" maxlength="300" placeholder="&#1575;&#1604;&#1593;&#1606;&#1608;&#1575;&#1606; &#1576;&#1575;&#1604;&#1578;&#1601;&#1589;&#1610;&#1604;" required>
+ <textarea name="notes" maxlength="1000" rows="3" placeholder="&#1575;&#1604;&#1588;&#1603;&#1608;&#1609; &#1571;&#1608; &#1605;&#1604;&#1575;&#1581;&#1592;&#1575;&#1578;"></textarea>
+ <button class="main-btn">&#1575;&#1604;&#1578;&#1575;&#1604;&#1610;</button>
+ </form>
+ </section>
+ <!-- page 4: appointment and confirm -->
+ <section id="review" class="page" hidden>
+ <button class="back" data-go="form">&#8594; &#1585;&#1580;&#1608;&#1593;</button>
+ <h2>&#1575;&#1582;&#1578;&#1575;&#1585; &#1605;&#1610;&#1593;&#1575;&#1583;&#1603;</h2>
+ <div id="slots">&#1605;&#1604;&#1601; database.js &#1605;&#1588; &#1605;&#1578;&#1608;&#1589;&#1604;</div>
+ <div id="summary"></div>
+ <div id="login" hidden>
+ <p class="note">&#1587;&#1580;&#1604; &#1583;&#1582;&#1608;&#1604;&#1603; &#1593;&#1588;&#1575;&#1606; &#1578;&#1571;&#1603;&#1583; &#1575;&#1604;&#1581;&#1580;&#1586;</p>
+ <button type="button" id="google" class="main-btn">&#1583;&#1582;&#1608;&#1604; &#1576;&#1581;&#1587;&#1575;&#1576; &#1580;&#1608;&#1580;&#1604;</button>
+ <form id="emailForm">
+ <input id="email" type="email" placeholder="&#1575;&#1604;&#1573;&#1610;&#1605;&#1610;&#1604;" required>
+ <input id="password" type="password" placeholder="&#1603;&#1604;&#1605;&#1577; &#1575;&#1604;&#1587;&#1585;" minlength="6" required>
+ <button class="main-btn">&#1583;&#1582;&#1608;&#1604; &#1571;&#1608; &#1581;&#1587;&#1575;&#1576; &#1580;&#1583;&#1610;&#1583;</button>
+ </form>
+ </div>
+ <p id="status" class="note"></p>
+ <button type="button" id="confirm" class="main-btn">&#1578;&#1571;&#1603;&#1610;&#1583; &#1575;&#1604;&#1581;&#1580;&#1586;</button>
+ <button type="button" id="send" class="main-btn whatsapp" hidden>&#1573;&#1585;&#1587;&#1575;&#1604; &#1593;&#1604;&#1609; &#1608;&#1575;&#1578;&#1587;&#1575;&#1576;</button>
+ </section>
+</main>
+<footer>
+ <p>&#1575;&#1604;&#1585;&#1593;&#1575;&#1610;&#1577; &#1604;&#1581;&#1583; &#1576;&#1575;&#1576; &#1575;&#1604;&#1576;&#1610;&#1578;</p>
+</footer>
+<script>
+// ===== settings: change these =====
+const WHATSAPP = ''; // brother's number, like: 201012345678
+const SITE_NAME = '\u0631\u0639\u0627\u064a\u0629';
+const PRICES = { // write the price between the quotes
+ physio: '', massage: '',
+ wet1: '', wet2: '', wet3: '',
+ dry1: '', dry2: '', dry3: '',
+ surgery: '', wound: '', stitches: '', cannula: '', drip: ''
+};
+// ===== services =====
+const SERVICES = {
+ physio: [
+ { id: 'physio', name: '\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a' },
+ { id: 'wet', name: '\u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629', packs: true },
+ { id: 'dry', name: '\u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629', packs: true },
+ { id: 'massage', name: '\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a' }
+ ],
+ nursing: [
+ { id: 'surgery', name: '\u062e\u062f\u0645\u0627\u062a \u0645\u0627 \u0628\u0639\u062f \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a' },
+ { id: 'wound', name: '\u062a\u063a\u064a\u064a\u0631 \u0639\u0644\u0649 \u0627\u0644\u062c\u0631\u0648\u062d' },
+ { id: 'stitches', name: '\u0641\u0643 \u0627\u0644\u063a\u0631\u0632' },
+ { id: 'cannula', name: '\u062a\u0631\u0643\u064a\u0628 \u0643\u0627\u0646\u064a\u0648\u0644\u0627' },
+ { id: 'drip', name: '\u062a\u0639\u0644\u064a\u0642 \u0645\u062d\u0644\u0648\u0644' }
+ ]
+};
+const PARTS = ['\u0638\u0647\u0631', '\u0638\u0647\u0631 \u0648\u062f\u0631\u0627\u0639', '\u0638\u0647\u0631 \u0648\u0631\u062c\u0644'];
+// ===== pages =====
+const $ = id => document.getElementById(id);
+let selected = null; // the service the client picked
+let client = null; // the client's data
+function show(page) {
+ document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== page);
+ scrollTo(0, 0);
+}
+const priceText = id => PRICES[id] ? `${PRICES[id]} \u062c\u0646\u064a\u0647` : '';
+function card(title, id, label, onClick) {
+ const box = document.createElement('div');
+ box.className = 'card';
+ box.innerHTML = '<div><strong></strong><small></small></div><button></button>';
+ box.querySelector('strong').textContent = title;
+ box.querySelector('small').textContent = priceText(id);
+ box.querySelector('button').textContent = label;
+ box.querySelector('button').onclick = onClick;
+ return box;
+}
+function book(name, id) {
+ selected = { name, price: priceText(id) };
+ $('chosen').textContent = name;
+ show('form');
+}
+function openPackages(service) {
+ $('packTitle').textContent = `\u0628\u0627\u0643\u064a\u062f\u062c\u0627\u062a ${service.name}`;
+ $('packList').replaceChildren(...PARTS.map((part, i) => {
+ const name = `\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a + ${service.name} (${part})`;
+ const id = service.id + (i + 1);
+ return card(name, id, '\u0627\u062d\u062c\u0632', () => book(name, id));
+ }));
+ show('packages');
+}
+function showTab(tab) {
+ document.querySelectorAll('.tab').forEach(t =>
+ t.classList.toggle('on', t.dataset.tab === tab));
+ $('list').replaceChildren(...SERVICES[tab].map(s => s.packs
+ ? card(s.name, s.id, '\u0627\u0644\u0628\u0627\u0643\u064a\u062f\u062c\u0627\u062a', () => openPackages(s))
+ : card(s.name, s.id, '\u0627\u062d\u062c\u0632', () => book(s.name, s.id))));
+}
+function bookingText() {
+ const lines = ['\u0637\u0644\u0628 \u062d\u062c\u0632 \u062c\u062f\u064a\u062f', `\u0627\u0644\u062e\u062f\u0645\u0629: ${selected.name}`];
+ if (selected.price) lines.push(`\u0627\u0644\u0633\u0639\u0631: ${selected.price}`);
+ lines.push(`\u0627\u0644\u0627\u0633\u0645: ${client.client}`, `\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644: ${client.phone}`,
+ `\u0627\u0644\u0633\u0646: ${client.age}`, `\u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${client.address}`);
+ if (client.notes) lines.push(`\u0645\u0644\u0627\u062d\u0638\u0627\u062a: ${client.notes}`);
+ return lines.join('\n');
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+// Arabic digits typed by the client become English digits
+['phone', 'age'].forEach(name => $('booking').elements[name].addEventListener('input', e => {
+ e.target.value = e.target.value.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, d => d.charCodeAt(0) & 15);
+}));
+$('booking').onsubmit = event => {
+ event.preventDefault();
+ client = Object.fromEntries(new FormData(event.target));
+ $('summary').textContent = bookingText();
+ show('review');
+};
+$('send').onclick = () =>
+ open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(bookingText())}`, '_blank');
+$('siteName').textContent = SITE_NAME;
+document.title = SITE_NAME;
+showTab('physio');
+// ===== 3D intro (no need to edit) =====
+$('skip').onclick = () => $('intro').remove();
+(function () {
+const intro = document.getElementById('intro');
+const btn = document.getElementById('start');
+const title = document.getElementById('title');
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2');
+if (!gl) return intro.remove(); // no 3D
+const LENGTH = 6; // intro length in seconds
+let startTime = null, seed = 21, W, H, targets = [];
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const add = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+const sub = (a, b) => add(a, b, -1);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
+ a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(...a) || 1; return [a[0] / n, a[1] / n, a[2] / n]; };
+const jit = n => [(rnd() - .5) * n, (rnd() - .5) * n, (rnd() - .5) * n];
+// ---------- geometry: every vertex knows when the electricity reaches it ----------
+const data = [], index = []; // x y z, normal, arrival time, beat time
+const push = (p, n, t, beat) => data.push(...p, ...n, t, beat) / 8 - 1;
+// tapering 3D tube with a rough surface
+function tube(pts, r0, r1, times, sides = 7) {
+ const base = data.length / 8;
+ let side = [0, 1, 0];
+ pts.forEach((p, i) => {
+ const dir = norm(sub(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]));
+ side = norm(sub(side, add([0, 0, 0], dir, dot(side, dir))));
+ const up = cross(dir, side), u = i / (pts.length - 1);
+ const r = (r1 + (r0 - r1) * Math.pow(1 - u, 2)) * (.8 + rnd() * .45);
+ for (let j = 0; j < sides; j++) {
+ const a = j / sides * Math.PI * 2;
+ const n = add(add([0, 0, 0], side, Math.cos(a)), up, Math.sin(a));
+ push(add(p, n, r), n, times[i], -100);
+ }
+ });
+ for (let i = 0; i < pts.length - 1; i++)
+ for (let j = 0; j < sides; j++) {
+ const a = base + i * sides + j, b = base + i * sides + (j + 1) % sides;
+ index.push(a, b, a + sides, b, b + sides, a + sides);
+ }
+}
+// one dendrite that splits into thinner ones
+function branch(from, dir, radius, steps, time, depth) {
+ const pts = [from], times = [time];
+ let p = from;
+ for (let i = 1; i <= steps; i++) {
+ dir = norm(add(dir, jit(.65)));
+ const len = 9 + rnd() * 7;
+ p = add(p, dir, len);
+ time += len / 330;
+ pts.push(p);
+ times.push(time);
+ if (depth > 0 && i > 2 && rnd() < .25)
+ branch(p, norm(add(dir, jit(1.8))), radius * (1 - i / steps) * .7 + .5,
+ Math.round(steps * .65), time, depth - 1);
+ }
+ tube(pts, radius, .35, times, radius > 4 ? 9 : 5);
+}
+// cell body: a lumpy ball stretched towards its dendrites
+function soma(c, arms, radius, time) {
+ const base = data.length / 8, A = 36, B = 24;
+ for (let i = 0; i <= B; i++)
+ for (let j = 0; j <= A; j++) {
+ const th = i / B * Math.PI, ph = j / A * Math.PI * 2;
+ const n = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
+ let r = 1 + .12 * Math.sin(n[0] * 9) * Math.sin(n[1] * 8 + n[2] * 7);
+ arms.forEach(a => r += Math.pow(Math.max(0, dot(n, a)), 18) * .9);
+ push(add(c, n, radius * r), n, time, time);
+ }
+ for (let i = 0; i < B; i++)
+ for (let j = 0; j < A; j++) {
+ const a = base + i * (A + 1) + j, b = a + A + 1;
+ index.push(a, a + 1, b, a + 1, b + 1, b);
+ }
+}
+function neuron(c, time, count, size) {
+ const arms = [];
+ for (let i = 0; i < count; i++) {
+ const a = i / count * Math.PI * 2 + rnd();
+ arms.push(norm([Math.cos(a), Math.sin(a), (rnd() - .5) * 1.4]));
+ }
+ soma(c, arms, 17 * size, time);
+ arms.forEach(d => branch(add(c, d, 17 * size), d, 8.5 * size, 17, time, 2));
+}
+// long curved fibre from one cell to another
+function axon(a, b, t0, t1, radius) {
+ const pts = [], times = [], bend = jit(130), N = 60;
+ for (let i = 0; i <= N; i++) {
+ const u = i / N, w = Math.sin(u * Math.PI);
+ let p = add(add(a, sub(b, a), u), bend, w);
+ p = add(p, jit(3), w);
+ pts.push(p);
+ times.push(t0 + (t1 - t0) * u);
+ }
+ tube(pts, radius * 1.8, radius, times);
+ return { pts, times };
+}
+// ---------- the network ----------
+const main = [[-620, -20, 0], [0, 0, 0], [420, 90, -420]];
+const reach = [.3, 1.4, 3.1]; // when the signal reaches each main cell
+const route = [];
+for (let i = 1; i < main.length; i++) {
+ neuron(main[i], reach[i], 9, 1.25);
+ route.push(axon(main[i - 1], main[i], i > 1 ? reach[i - 1] + .4 : reach[0], reach[i], 3.4));
+}
+for (let i = 0; i < 22; i++) {
+ const from = 1 + i % 2;
+ const p = add(main[from], [(rnd() - .5) * 1100, (rnd() - .5) * 620, (rnd() - .7) * 800]);
+ const t0 = reach[from] + .5, t1 = t0 + Math.hypot(...sub(p, main[from])) / 420;
+ axon(main[from], p, t0, t1, 1.3);
+ neuron(p, t1, 6, .65);
+}
+// ---------- shaders ----------
+function program(vs, fs) {
+ const p = gl.createProgram();
+ [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, src]) => {
+ const s = gl.createShader(type);
+ gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src);
+ gl.compileShader(s);
+ if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+ gl.attachShader(p, s);
+ });
+ gl.linkProgram(p);
+ return p;
+}
+const scene = program(`
+ layout(location=0) in vec3 pos; layout(location=1) in vec3 normal;
+ layout(location=2) in float arrive; layout(location=3) in float beat;
+ uniform mat4 cam; uniform float time;
+ out vec3 P, N; out float A, B;
+ void main() {
+ float since = time - beat;
+ B = since > 0.0 && beat > -50.0 ? exp(-since * 2.6) : 0.0;
+ P = pos + normal * B * 4.0 * (1.0 + sin(since * 22.0));
+ N = normal; A = arrive;
+ gl_Position = cam * vec4(P, 1.0);
+ }`, `
+ in vec3 P, N; in float A, B;
+ uniform vec3 eye; uniform float time; out vec4 color;
+ float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); }
+ float noise(vec3 p) {
+ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+ return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x),
+ mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+ mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+ mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+ }
+ void main() {
+ float grain = noise(P * .35) * .65 + noise(P * 1.3) * .35;
+ vec3 bump = vec3(noise(P * .6), noise(P * .6 + 7.0), noise(P * .6 + 13.0)) - .5;
+ vec3 n = normalize(N + bump * .9), v = normalize(eye - P);
+ float rim = pow(1.0 - abs(dot(n, v)), 2.2);
+ float sun = max(dot(n, normalize(vec3(-.4, .8, .5))), 0.0);
+ vec3 c = vec3(.016, .042, .05) + vec3(.07, .15, .17) * sun * grain
+ + vec3(.12, .34, .4) * rim * (.5 + grain);
+ c += vec3(.25, .9, 1.0) * pow(sun, 24.0) * .12;
+ float k = time - A; // electricity
+ if (k > 0.0) {
+ float flash = exp(-k * 6.0), flicker = .75 + .5 * noise(P * .12 - time * 9.0);
+ c += (vec3(.15, .65, 1.0) * flash * 1.8 + vec3(1.0) * exp(-k * 14.0)) * flicker;
+ c += vec3(.01, .07, .11) * (.4 + rim); // stays slightly awake
+ }
+ c += vec3(.2, .75, .95) * B * (.35 + rim + grain * .5);
+ float w = time - (4.3 + A * .08); // last wave lights the whole network
+ if (w > 0.0) c += vec3(.12, .6, .9) * exp(-w * 2.2) * (.5 + rim)
+ + vec3(.015, .09, .13) * min(w * 3.0, 1.0) * (.4 + rim);
+ float fog = exp(-max(length(eye - P) - 250.0, 0.0) * .00145);
+ color = vec4(mix(vec3(.004, .012, .02), c, fog), 1.0);
+ }`);
+const quad = `out vec2 uv;
+ void main() { uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+ gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }`;
+const blur = program(quad, `
+ in vec2 uv; uniform sampler2D tex; uniform vec2 step; out vec4 color;
+ void main() {
+ vec3 sum = vec3(0);
+ for (int i = -6; i <= 6; i++) {
+ vec3 c = texture(tex, uv + step * float(i)).rgb;
+ sum += max(c - .12, 0.0) * exp(-float(i * i) / 16.0);
+ }
+ color = vec4(sum / 5.0, 1.0);
+ }`);
+const mixer = program(quad, `
+ in vec2 uv; uniform sampler2D tex, glow; out vec4 color;
+ void main() {
+ vec3 c = texture(tex, uv).rgb + texture(glow, uv).rgb * 1.3;
+ float edge = 1.0 - dot(uv - .5, uv - .5) * 1.1;
+ color = vec4((1.0 - exp(-c * 1.5)) * edge, 1.0);
+ }`);
+const vao = gl.createVertexArray();
+gl.bindVertexArray(vao);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(index), gl.STATIC_DRAW);
+[[0, 3, 0], [1, 3, 12], [2, 1, 24], [3, 1, 28]].forEach(([i, n, offset]) => {
+ gl.enableVertexAttribArray(i);
+ gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, offset);
+});
+const empty = gl.createVertexArray();
+function target(w, h, depth) {
+ const tex = gl.createTexture(), fb = gl.createFramebuffer();
+ gl.bindTexture(gl.TEXTURE_2D, tex);
+ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+ gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+ gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+ if (depth) {
+ const rb = gl.createRenderbuffer();
+ gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+ gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+ }
+ return { tex, fb, w, h };
+}
+function resize() {
+ W = canvas.width = innerWidth;
+ H = canvas.height = innerHeight;
+ targets = [target(W, H, true), target(W >> 2, H >> 2), target(W >> 2, H >> 2)];
+}
+// ---------- camera ----------
+function signal(t) { // where the electricity is
+ for (const r of route) {
+ const n = r.pts.length - 1, a = r.times[0], b = r.times[n];
+ if (t <= b) return r.pts[Math.round(Math.max(0, (t - a) / (b - a)) * n)];
+ }
+ return main[main.length - 1];
+}
+const smooth = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+function matrix(eye, look) {
+ const z = norm(sub(eye, look)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+ const f = 1.7 * Math.min(1, H / W * 1.6), near = 5, far = 6000;
+ const sx = f * H / W, a = (far + near) / (near - far), b = 2 * far * near / (near - far);
+ const tx = -dot(x, eye), ty = -dot(y, eye), tz = -dot(z, eye);
+ return [sx * x[0], f * y[0], a * z[0], -z[0], sx * x[1], f * y[1], a * z[1], -z[1],
+ sx * x[2], f * y[2], a * z[2], -z[2], sx * tx, f * ty, a * tz + b, -tz];
+}
+function draw(now) {
+ const t = startTime ? (now - startTime) / 1000 : 0;
+ // follow behind the signal, then pull back to show the whole network
+ let look = [0, 0, 0];
+ for (let i = 0; i < 24; i++) look = add(look, signal(t + .25 - i * .045), 1 / 24);
+ let eye = add(look, [-90 + Math.sin(t * .5) * 60, 45, 330]);
+ const intoStart = smooth(t / .9), out = smooth((t - 3.8) / 1.8);
+ look = add(main[1], sub(look, main[1]), intoStart);
+ eye = add(add(main[1], [-60, 30, 520]), sub(eye, add(main[1], [-60, 30, 520])), intoStart);
+ look = add(look, sub([200, 40, -250], look), out);
+ eye = add(eye, sub([-150, 260, 620], eye), out);
+ const [full, small, soft] = targets;
+ gl.bindFramebuffer(gl.FRAMEBUFFER, full.fb);
+ gl.viewport(0, 0, W, H);
+ gl.enable(gl.DEPTH_TEST);
+ gl.clearColor(.004, .012, .02, 1);
+ gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(scene);
+ const at = name => gl.getUniformLocation(scene, name);
+ gl.uniformMatrix4fv(at('cam'), false, matrix(eye, look));
+ gl.uniform3fv(at('eye'), eye);
+ gl.uniform1f(at('time'), startTime ? t : -1);
+ gl.bindVertexArray(vao);
+ gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
+ // glow: blur the bright parts, then add them on top
+ gl.disable(gl.DEPTH_TEST);
+ gl.bindVertexArray(empty);
+ const pass = (fb, w, h, prog, textures) => {
+ gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+ gl.viewport(0, 0, w, h);
+ gl.useProgram(prog);
+ textures.forEach(([name, tex], i) => {
+ gl.activeTexture(gl.TEXTURE0 + i);
+ gl.bindTexture(gl.TEXTURE_2D, tex);
+ gl.uniform1i(gl.getUniformLocation(prog, name), i);
+ });
+ gl.activeTexture(gl.TEXTURE0);
+ };
+ pass(small.fb, small.w, small.h, blur, [['tex', full.tex]]);
+ gl.uniform2f(gl.getUniformLocation(blur, 'step'), 1.6 / small.w, 0);
+ gl.drawArrays(gl.TRIANGLES, 0, 3);
+ pass(soft.fb, soft.w, soft.h, blur, [['tex', small.tex]]);
+ gl.uniform2f(gl.getUniformLocation(blur, 'step'), 0, 1.6 / soft.h);
+ gl.drawArrays(gl.TRIANGLES, 0, 3);
+ pass(null, W, H, mixer, [['tex', full.tex], ['glow', soft.tex]]);
+ gl.drawArrays(gl.TRIANGLES, 0, 3);
+ if (t > LENGTH - 1.8) title.classList.add('show');
+ if (!intro.classList.contains('hide')) requestAnimationFrame(draw);
+}
+btn.onclick = () => {
+ startTime = performance.now();
+ btn.style.display = 'none';
+ setTimeout(() => intro.classList.add('hide'), LENGTH * 1000);
+};
+addEventListener('resize', resize);
+resize();
+requestAnimationFrame(draw);
+})();
+</script>
+<script>
+ document.querySelectorAll('.wa').forEach(a => a.href = 'https://wa.me/' + WHATSAPP);
+</script>
+<script type="module" src="database.js"></script>
+<script src="install.js"></script>
+<script src="nav.js"></script>
+<script src="admin.js"></script>
+<script>
+/* ===== sections: square tiles =====
+ PICTURES: put them in a folder called img next to index.html, named by the id:
+ massage.jpg physio.jpg wet.jpg dry.jpg
+ surgery.jpg wound.jpg stitches.jpg cannula.jpg drip.jpg vitals.jpg
+ (optional, inside a section) massage-back.jpg massage-arm.jpg massage-leg.jpg massage-full.jpg ...
+ PRICES: write them between the quotes below. */
+const TILE_PRICES = {
+ 'massage-back': '', 'massage-arm': '', 'massage-leg': '', 'massage-full': '',
+ 'physio-back': '', 'physio-arm': '', 'physio-leg': '', 'physio-full': '',
+ 'wet-back': '', 'wet-arm': '', 'wet-leg': '', 'wet-full': '',
+ 'dry-back': '', 'dry-arm': '', 'dry-leg': '', 'dry-full': '',
+ surgery: '', wound: '', stitches: '', cannula: '', drip: '', vitals: ''
+};
+(function () {
+ const CATS = [
+ { id: 'massage', name: '\u0645\u0633\u0627\u062c', icon: '\ud83d\udc86' },
+ { id: 'physio', name: '\u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a', icon: '\ud83c\udfc3' },
+ { id: 'wet', name: '\u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629', icon: '\ud83e\ude78' },
+ { id: 'dry', name: '\u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629', icon: '\u2b55' }
+ ];
+ const BODY = [
+ { id: 'back', name: '\u0638\u0647\u0631', icon: '\ud83e\uddcd' }, { id: 'arm', name: '\u062f\u0631\u0627\u0639', icon: '\ud83d\udcaa' },
+ { id: 'leg', name: '\u0631\u062c\u0644', icon: '\ud83e\uddb5' }, { id: 'full', name: '\u0641\u0648\u0644 \u0628\u0648\u062f\u064a', icon: '\ud83e\uddd8' }
+ ];
+ const ICONS = { surgery: '\ud83c\udfe5', wound: '\ud83e\ude79', stitches: '\u2702\ufe0f', cannula: '\ud83d\udc89', drip: '\ud83d\udca7', vitals: '\ud83e\ude7a' };
+ const make = (tag, cls, text) => {
+ const e = document.createElement(tag);
+ if (cls) e.className = cls;
+ if (text) e.textContent = text;
+ return e;
+ };
+ // tries img/id.jpg, then png, then jpeg; if none exists the icon stays
+ function picture(id, icon) {
+ const box = make('div', 'pic', icon);
+ const img = new Image();
+ const types = ['jpg', 'png', 'jpeg'];
+ img.alt = '';
+ img.onload = () => box.replaceChildren(img);
+ img.onerror = () => { if (types.length) img.src = 'img/' + id + '.' + types.shift(); };
+ img.onerror();
+ return box;
+ }
+ function tile(id, name, icon, button, onClick, sub) {
+ const box = make('div', 'tile');
+ const brand = make('div', 'brandline');
+ brand.append(make('i', '', '+'), make('span', '', '\u0631\u0639\u0627\u064a\u0629'));
+ box.append(brand, picture(id, icon), make('strong', '', name));
+ if (sub) box.append(make('span', 'sub', sub));
+ if (TILE_PRICES[id]) PRICES[id] = TILE_PRICES[id];
+ const price = priceText(id);
+ if (price) box.append(make('small', '', price));
+ const b = make('button', '', button);
+ b.type = 'button';
+ box.append(b);
+ box.onclick = onClick;
+ return box;
+ }
+ function openCategory(cat) {
+ $('packTitle').textContent = cat.name;
+ $('packList').className = 'tiles';
+ $('packList').replaceChildren(...BODY.map(part => {
+ const id = cat.id + '-' + part.id;
+ const name = '\u062c\u0644\u0633\u0629 ' + cat.name + ' ' + part.name;
+ return tile(id, name, part.icon, '\u0627\u062d\u062c\u0632', () => book(name, id));
+ }));
+ show('packages');
+ }
+ const packages = window.openPackages;
+ window.openPackages = service => { $('packList').className = 'cards'; packages(service); };
+ window.showTab = tab => {
+ document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+ $('list').className = 'tiles';
+ $('list').replaceChildren(...(tab === 'physio'
+ ? CATS.map(c => tile(c.id, c.name, c.icon, '\u0627\u062e\u062a\u0627\u0631', () => openCategory(c)))
+ : SERVICES.nursing.map(s => tile(s.id, s.name, ICONS[s.id] || '\ud83e\ude7a', '\u0627\u062d\u062c\u0632', () => book(s.name, s.id), s.sub))));
+ };
+ showTab('physio');
+})();
+</script>
+<script>
+/* "Sign in" at the top: opens the same login box used when confirming a booking */
+addEventListener('load', async () => {
+ const btn = $('signin'), login = $('login'), status = $('status'), confirmBtn = $('confirm');
+ document.querySelector('main').insertAdjacentHTML('beforeend',
+ '<section id="signinPage" class="page" hidden><button type="button" class="back">&#8594; &#1585;&#1580;&#1608;&#1593;</button>' +
+ '<h2>\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644</h2></section>');
+ const page = $('signinPage');
+ let before = 'home', current = 'home', user = null;
+ const original = window.show;
+ window.show = name => {
+ if (name === 'signinPage') {
+ before = current;
+ page.append(login, status);
+ status.textContent = '';
+ login.hidden = false;
+ } else if (current === 'signinPage') {
+ // give the login box back to the confirm page
+ confirmBtn.before(login, status);
+ login.hidden = !!user;
+ status.textContent = '';
+ }
+ current = name;
+ original(name);
+ };
+ page.querySelector('.back').onclick = () => window.show(before);
+ btn.onclick = () => window.show(user ? 'settings' : 'signinPage');
+ if (!window.care || !await window.care.ready()) return;
+ const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+ const [app, a] = await Promise.all(['app', 'auth'].map(n => import(`${base}firebase-${n}.js`)));
+ a.onAuthStateChanged(a.getAuth(app.getApp()), u => {
+ user = u;
+ btn.textContent = u ? '\u062d\u0633\u0627\u0628\u064a' : 'Sign in';
+ if (u && current === 'signinPage') window.show(before);
+ });
+});
+</script>
+<script>
+/* language: the site is written in Arabic; in English mode the words on screen are swapped.
+ Saved bookings and WhatsApp messages stay in Arabic, so the brother always reads Arabic. */
+(function () {
+ const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
+ const set = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
+ const en = get(localStorage, 'care-lang') === 'en';
+ const D = {
+ "\u0645\u0633\u0627\u062c": "Massage",
+ "\u062f\u0631\u0627\u0639": "arm",
+ "\u0631\u062c\u0644": "leg",
+ "\u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "full body",
+ "\u0627\u062e\u062a\u0627\u0631": "Choose",
+ "\u062c\u0644\u0633\u0629 \u0645\u0633\u0627\u062c \u0638\u0647\u0631": "Back massage session",
+ "\u062c\u0644\u0633\u0629 \u0645\u0633\u0627\u062c \u062f\u0631\u0627\u0639": "Arm massage session",
+ "\u062c\u0644\u0633\u0629 \u0645\u0633\u0627\u062c \u0631\u062c\u0644": "Leg massage session",
+ "\u062c\u0644\u0633\u0629 \u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "Full-body massage session",
+ "\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a \u0638\u0647\u0631": "Back physiotherapy session",
+ "\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a \u062f\u0631\u0627\u0639": "Arm physiotherapy session",
+ "\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a \u0631\u062c\u0644": "Leg physiotherapy session",
+ "\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a \u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "Full-body physiotherapy session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629 \u0638\u0647\u0631": "Back wet cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629 \u062f\u0631\u0627\u0639": "Arm wet cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629 \u0631\u062c\u0644": "Leg wet cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629 \u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "Full-body wet cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629 \u0638\u0647\u0631": "Back dry cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629 \u062f\u0631\u0627\u0639": "Arm dry cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629 \u0631\u062c\u0644": "Leg dry cupping session",
+ "\u062c\u0644\u0633\u0629 \u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629 \u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "Full-body dry cupping session","\u0631\u0639\u0627\u064a\u0629": "Reaya",
+ "\u062a\u062e\u0637\u064a": "Skip",
+ "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a": "Dark mode",
+ "\u0631\u0639\u0627\u064a\u0629 \u0637\u0628\u064a\u0629 \u0644\u062d\u062f \u0628\u0627\u0628 \u0628\u064a\u062a\u0643": "Medical care at your doorstep",
+ "\u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a\u060c \u062d\u062c\u0627\u0645\u0629\u060c \u0645\u0633\u0627\u062c \u0648\u062e\u062f\u0645\u0627\u062a \u062a\u0645\u0631\u064a\u0636 \u0645\u0646\u0632\u0644\u064a": "Physiotherapy, cupping, massage and home nursing",
+ "\u0627\u062d\u062c\u0632 \u0627\u0644\u0622\u0646": "Book now",
+ "\u062e\u062f\u0645\u0627\u062a\u0646\u0627": "Our services",
+ "\u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a": "Physiotherapy",
+ "\u0627\u0644\u062a\u0645\u0631\u064a\u0636": "Nursing",
+ "\u062a\u062d\u062c\u0632 \u0625\u0632\u0627\u064a\u061f": "How booking works",
+ "\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u062e\u062f\u0645\u0629": "Pick a service",
+ "\u0645\u0646 \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0644\u064a \u0645\u062d\u062a\u0627\u062c\u0647": "Choose what you need",
+ "\u0627\u0643\u062a\u0628 \u0628\u064a\u0627\u0646\u0627\u062a\u0643": "Add your details",
+ "\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646": "Name, phone and address",
+ "\u0623\u0643\u062f \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628": "Confirm on WhatsApp",
+ "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062a\u062a\u0643\u062a\u0628 \u0644\u0648\u062d\u062f\u0647\u0627": "The message is written for you",
+ "\u0628\u0627\u0643\u064a\u062f\u062c\u0627\u062a \u0627\u0644\u062d\u062c\u0627\u0645\u0629": "Cupping packages",
+ "\u062d\u062c\u0627\u0645\u0629 \u0631\u0637\u0628\u0629": "Wet cupping",
+ "\u062d\u062c\u0627\u0645\u0629 \u062c\u0627\u0641\u0629": "Dry cupping",
+ "\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a + \u062d\u062c\u0627\u0645\u0629 \u0638\u0647\u0631": "Full-body massage + back cupping",
+ "\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a + \u062d\u062c\u0627\u0645\u0629 \u0638\u0647\u0631 \u0648\u062f\u0631\u0627\u0639": "Full-body massage + back and arm cupping",
+ "\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a + \u062d\u062c\u0627\u0645\u0629 \u0638\u0647\u0631 \u0648\u0631\u062c\u0644": "Full-body massage + back and leg cupping",
+ "\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0628\u0627\u0643\u064a\u062f\u062c": "Choose a package",
+ "\u2192 \u0631\u062c\u0648\u0639": "\u2190 Back",
+ "\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u062c\u0632": "Your details",
+ "\u0627\u0644\u0627\u0633\u0645": "Full name",
+ "\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644": "Mobile number",
+ "11 \u0631\u0642\u0645 \u064a\u0628\u062f\u0623 \u0628\u0640 01": "11 digits starting with 01",
+ "\u0627\u0644\u0633\u0646": "Age",
+ "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0628\u0627\u0644\u062a\u0641\u0635\u064a\u0644": "Full address",
+ "\u0627\u0644\u0634\u0643\u0648\u0649 \u0623\u0648 \u0645\u0644\u0627\u062d\u0638\u0627\u062a": "Symptoms or notes",
+ "\u0627\u0644\u062a\u0627\u0644\u064a": "Next",
+ "\u0627\u062e\u062a\u0627\u0631 \u0645\u064a\u0639\u0627\u062f\u0643": "Pick your time",
+ "\u0645\u0644\u0641 database.js \u0645\u0634 \u0645\u062a\u0648\u0635\u0644": "database.js is not connected",
+ "\u0633\u062c\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f \u0627\u0644\u062d\u062c\u0632": "Sign in to confirm your booking",
+ "\u062f\u062e\u0648\u0644 \u0628\u062d\u0633\u0627\u0628 \u062c\u0648\u062c\u0644": "Continue with Google",
+ "\u0627\u0644\u0625\u064a\u0645\u064a\u0644": "Email",
+ "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631": "Password",
+ "\u062f\u062e\u0648\u0644 \u0623\u0648 \u062d\u0633\u0627\u0628 \u062c\u062f\u064a\u062f": "Sign in or create account",
+ "\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u062d\u062c\u0632": "Confirm booking",
+ "\u0625\u0631\u0633\u0627\u0644 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628": "Send on WhatsApp",
+ "\u0627\u0644\u0631\u0639\u0627\u064a\u0629 \u0644\u062d\u062f \u0628\u0627\u0628 \u0627\u0644\u0628\u064a\u062a": "Care that comes to you",
+ "\u062c\u0644\u0633\u0629 \u0639\u0644\u0627\u062c \u0637\u0628\u064a\u0639\u064a": "Physiotherapy session",
+ "\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a": "Full-body massage",
+ "\u062e\u062f\u0645\u0627\u062a \u0645\u0627 \u0628\u0639\u062f \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a": "Post-surgery care",
+ "\u062a\u063a\u064a\u064a\u0631 \u0639\u0644\u0649 \u0627\u0644\u062c\u0631\u0648\u062d": "Wound dressing",
+ "\u0641\u0643 \u0627\u0644\u063a\u0631\u0632": "Stitch removal",
+ "\u062a\u0631\u0643\u064a\u0628 \u0643\u0627\u0646\u064a\u0648\u0644\u0627": "Cannula insertion",
+ "\u062a\u0639\u0644\u064a\u0642 \u0645\u062d\u0644\u0648\u0644": "IV drip",
+ "\u0642\u064a\u0627\u0633\u0627\u062a \u062d\u064a\u0648\u064a\u0629": "Vital signs check",
+ "\u0636\u063a\u0637 \u0648\u0633\u0643\u0631 \u0648\u0623\u0643\u0633\u062c\u064a\u0646": "Blood pressure, sugar and oxygen",
+ "\u0638\u0647\u0631": "back",
+ "\u0638\u0647\u0631 \u0648\u062f\u0631\u0627\u0639": "back and arm",
+ "\u0638\u0647\u0631 \u0648\u0631\u062c\u0644": "back and leg",
+ "\u0627\u062d\u062c\u0632": "Book",
+ "\u0627\u0644\u0628\u0627\u0643\u064a\u062f\u062c\u0627\u062a": "Packages",
+ "\u0637\u0644\u0628 \u062d\u062c\u0632 \u062c\u062f\u064a\u062f": "New booking request",
+ "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644": "Sign in",
+ "\u062d\u0633\u0627\u0628\u064a": "My account",
+ "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629": "Home",
+ "\u0637\u0644\u0628\u0627\u062a\u0643": "My bookings",
+ "\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a": "Settings",
+ "\u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629": "Requests",
+ "\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0637\u0644\u0628\u0627\u062a": "Booking requests",
+ "\u0628\u0646\u062c\u064a\u0628 \u0637\u0644\u0628\u0627\u062a\u0643...": "Loading your bookings...",
+ "\u0644\u0633\u0647 \u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0634 \u0645\u062a\u0648\u0635\u0644 \u0628\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a (firebaseConfig)": "The site is not connected to the database yet (firebaseConfig)",
+ "\u0644\u0633\u0647 \u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0634 \u0645\u062a\u0648\u0635\u0644 \u0628\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a": "The site is not connected to the database yet",
+ "\u0633\u062c\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u0637\u0644\u0628\u0627\u062a\u0643": "Sign in to see your bookings",
+ "\u0645\u0641\u064a\u0634 \u0637\u0644\u0628\u0627\u062a \u0644\u0633\u0647": "No bookings yet",
+ "\u062a\u0645 \u0627\u0644\u0642\u0628\u0648\u0644": "Confirmed",
+ "\u0645\u0631\u0641\u0648\u0636": "Declined",
+ "\u0642\u064a\u062f \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629": "Pending",
+ "\u0627\u0628\u0639\u062a \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628": "Send on WhatsApp",
+ "\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062c\u064a\u0628 \u0637\u0644\u0628\u0627\u062a\u0643\u060c \u0627\u062a\u0623\u0643\u062f \u0625\u0646 \u0627\u0644\u0642\u0648\u0627\u0639\u062f (Rules) \u0645\u0646\u0634\u0648\u0631\u0629": "Could not load your bookings. Check that the Rules are published",
+ "\u0645\u0633\u062c\u0644 \u062f\u062e\u0648\u0644": "Signed in",
+ "\u0645\u0634 \u0645\u0633\u062c\u0644 \u062f\u062e\u0648\u0644": "Not signed in",
+ "\u062d\u0633\u0627\u0628\u0643": "Your account",
+ "\u062e\u0631\u0648\u062c": "Sign out",
+ "\u062f\u062e\u0648\u0644 \u0628\u062c\u0648\u062c\u0644": "Sign in with Google",
+ "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u063a\u0627\u0645\u0642": "Dark mode",
+ "\u062a\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u062f\u0643\u062a\u0648\u0631": "Contact the doctor",
+ "\u0648\u0627\u062a\u0633\u0627\u0628": "WhatsApp",
+ "\u0648\u0627\u062a\u0633\u0627\u0628 \u0627\u0644\u0639\u0645\u064a\u0644": "WhatsApp client",
+ "\u062a\u0623\u0643\u064a\u062f": "Confirm",
+ "\u0631\u0641\u0636": "Decline",
+ "\u062a\u0631\u0641\u0636 \u0627\u0644\u0637\u0644\u0628 \u062f\u0647\u061f": "Decline this request?",
+ "\u0627\u0644\u062a\u0639\u062f\u064a\u0644 \u0645\u0627 \u0627\u062a\u062d\u0641\u0638\u0634\u060c \u062c\u0631\u0628 \u062a\u0627\u0646\u064a": "The change was not saved. Try again",
+ "\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062c\u064a\u0628 \u0627\u0644\u0637\u0644\u0628\u0627\u062a": "Could not load the requests",
+ "\u0645\u0641\u064a\u0634 \u0637\u0644\u0628\u0627\u062a": "No requests",
+ "\u0645\u0646 10 \u0644\u0640 12 \u0627\u0644\u0635\u0628\u062d": "10 AM to 12 PM",
+ "\u0645\u0646 2 \u0644\u0640 4 \u0627\u0644\u0639\u0635\u0631": "2 PM to 4 PM",
+ "\u0644\u0633\u0647 \u0645\u0627 \u0644\u0635\u0642\u062a\u0634 firebaseConfig \u0641\u064a database.js": "firebaseConfig has not been added to database.js yet",
+ "\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u0648\u0635\u0644 \u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a\u060c \u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0646\u062a \u0648\u0645\u0646 \u0627\u0644\u0640 config": "Cannot reach the database. Check your internet and the config",
+ "\u0628\u0646\u062c\u064a\u0628 \u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f...": "Loading available times...",
+ "\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u0642\u0631\u0623 \u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f\u060c \u0627\u062a\u0623\u0643\u062f \u0625\u0646 \u0627\u0644\u0642\u0648\u0627\u0639\u062f (Rules) \u0645\u0646\u0634\u0648\u0631\u0629": "Could not load the times. Check that the Rules are published",
+ "\u0643\u0644 \u0645\u0648\u0627\u0639\u064a\u062f \u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u0627\u062a\u062d\u062c\u0632\u062a\u060c \u062c\u0631\u0628 \u0628\u0639\u062f\u064a\u0646": "This week is fully booked. Please check back later",
+ "\u0627\u062e\u062a\u0627\u0631 \u0645\u064a\u0639\u0627\u062f \u0627\u0644\u0623\u0648\u0644": "Pick a time first",
+ "\u0633\u062c\u0644 \u062f\u062e\u0648\u0644\u0643 \u0627\u0644\u0623\u0648\u0644 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f \u0627\u0644\u062d\u062c\u0632": "Please sign in first to confirm",
+ "\u0628\u0646\u062d\u062c\u0632...": "Booking...",
+ "\u062a\u0645 \u062d\u062c\u0632 \u0645\u064a\u0639\u0627\u062f\u0643. \u062f\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628 \u0644\u0644\u062a\u0623\u0643\u064a\u062f": "Your time is reserved. Tap \"Send on WhatsApp\" to confirm",
+ "\u0645\u0627 \u0642\u062f\u0631\u0646\u0627\u0634 \u0646\u062d\u062c\u0632 \u0627\u0644\u0645\u064a\u0639\u0627\u062f \u062f\u0647\u060c \u0645\u0645\u0643\u0646 \u064a\u0643\u0648\u0646 \u0627\u062a\u062d\u062c\u0632. \u0627\u062e\u062a\u0627\u0631 \u063a\u064a\u0631\u0647": "We could not book that time, it may be taken. Please pick another",
+ "\u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u062c\u0648\u062c\u0644 \u0645\u0627 \u062a\u0645\u0634": "Google sign-in did not complete",
+ "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u063a\u0644\u0637": "Wrong password",
+ "\u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0625\u064a\u0645\u064a\u0644\u060c \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 6 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644": "Check your email. The password needs at least 6 characters",
+ "\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642": "Install app",
+ "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062c\u0647\u064a\u0632": "Getting ready",
+ "\u062c\u0627\u0647\u0632": "Ready",
+ "\u0645\u0641\u064a\u0634 \u0625\u0646\u062a\u0631\u0646\u062a": "No internet",
+ "\u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a": "Install is not available right now",
+ "\u062f\u0648\u0633 \u062a\u0627\u0646\u064a \u0644\u0644\u062a\u062b\u0628\u064a\u062a": "Tap again to install",
+ "\u0627\u0636\u063a\u0637 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u062b\u0645 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb": "Tap Share, then \"Add to Home Screen\""};
+ const LABELS = {'\u0627\u0644\u062e\u062f\u0645\u0629': ['Service', true], '\u0627\u0644\u0633\u0639\u0631': ['Price', true],
+ '\u0627\u0644\u0645\u064a\u0639\u0627\u062f': ['Time', true], '\u0627\u0644\u0627\u0633\u0645': ['Name'], '\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644': ['Mobile'],
+ '\u0627\u0644\u0633\u0646': ['Age'], '\u0627\u0644\u0639\u0646\u0648\u0627\u0646': ['Address'], '\u0645\u0644\u0627\u062d\u0638\u0627\u062a': ['Notes']};
+ function tr(text) {
+ if (text.includes('\n') && text.includes(':')) return text.split('\n').map(tr).join('\n');
+ const s = text.replace(/\s+/g, ' ').trim();
+ if (!s) return text;
+ if (D[s]) return D[s];
+ let m = s.match(/^([^:]+): (.*)$/);
+ if (m && LABELS[m[1]]) return LABELS[m[1]][0] + ': ' + (LABELS[m[1]][1] ? tr(m[2]) : m[2]);
+ if ((m = s.match(/^\u0645\u0633\u0627\u062c \u0641\u0648\u0644 \u0628\u0648\u062f\u064a \+ (.+) \((.+)\)$/)))
+ return 'Full-body massage + ' + tr(m[1]).toLowerCase() + ' (' + tr(m[2]) + ')';
+ if ((m = s.match(/^\u0628\u0627\u0643\u064a\u062f\u062c\u0627\u062a (.+)$/))) return tr(m[1]) + ' packages';
+ if ((m = s.match(/^(\d+) \u062c\u0646\u064a\u0647$/))) return m[1] + ' EGP';
+ if ((m = s.match(/^(.+) - (\d+) \u0633\u0646\u0629$/))) return m[1] + ' - ' + m[2] + ' years';
+ if ((m = s.match(/^(.+) - (\u0645\u0646 .+)$/))) return tr(m[1]) + ' - ' + tr(m[2]);
+ return text;
+ }
+ if (en) {
+ const root = document.documentElement;
+ root.lang = 'en';
+ root.dir = 'ltr';
+ const date = Date.prototype.toLocaleDateString;
+ Date.prototype.toLocaleDateString = function (l, o) { return date.call(this, l === 'ar-EG' ? 'en-GB' : l, o); };
+ const ask = window.confirm.bind(window), tell = window.alert.bind(window);
+ window.confirm = t => ask(tr(String(t)));
+ window.alert = t => tell(tr(String(t)));
+ const ATTR = ['placeholder', 'title', 'aria-label'];
+ const walk = node => {
+ if (node.nodeType === 3) {
+ const out = tr(node.nodeValue);
+ if (out !== node.nodeValue) node.nodeValue = out;
+ } else if (node.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(node.tagName)) {
+ ATTR.forEach(a => {
+ const v = node.getAttribute(a);
+ if (v && tr(v) !== v) node.setAttribute(a, tr(v));
+ });
+ node.childNodes.forEach(walk);
+ }
+ };
+ new MutationObserver(list => list.forEach(m => {
+ if (m.type === 'childList') m.addedNodes.forEach(walk); else walk(m.target);
+ })).observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR });
+ walk(root);
+ }
+ // the two language buttons in the settings tab
+ addEventListener('load', () => {
+ const list = document.querySelector('#settings .olist');
+ if (!list) return;
+ const row = document.createElement('div');
+ row.className = 'srow';
+ row.innerHTML = '<b></b><span class="langs" dir="ltr"></span>';
+ row.querySelector('b').textContent = en ? 'Language' : '\u0627\u0644\u0644\u063a\u0629';
+ [['ar', '\u0639\u0631\u0628\u064a'], ['en', 'English']].forEach(([code, label]) => {
+ const b = document.createElement('button');
+ b.type = 'button';
+ b.textContent = label;
+ if ((code === 'en') === en) b.className = 'on';
+ b.onclick = () => {
+ if ((code === 'en') === en) return;
+ set(localStorage, 'care-lang', code);
+ set(sessionStorage, 'care-back', '1');
+ location.reload();
+ };
+ row.querySelector('.langs').append(b);
+ });
+ list.children[1].after(row);
+ // after switching: no intro again, and stay in settings
+ if (get(sessionStorage, 'care-back')) {
+ set(sessionStorage, 'care-back', '');
+ const intro = document.getElementById('intro');
+ if (intro) { intro.classList.add('hide'); intro.remove(); }
+ window.show('settings');
+ }
+ });
+})();
+</script>
+<script src="hero.jpg"></script>
+<script src="login.js"></script>
+<script src="nav.js"></script>
+<script src="admin.js"></script>
+<script src="prices.js"></script>
+<script src="serivces.js"></script>
+<script src="subscription.js"></script>
+<script src="theme.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>
